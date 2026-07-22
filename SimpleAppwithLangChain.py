@@ -31,5 +31,45 @@ vectorstoredb = FAISS.from_documents(docs, embedding)
 
 ## Query Retrieval
 
+query = "Langsmith has two usage limits: totsl traces and extended"
+result = vectorstoredb.similarity_search(query)
+result[0].page_content
 
+## Retrieval Chain, Document chain
 
+from langchain_openai import ChatOpenAI
+llm = ChatOpenAI(Model = "gpt-4o'")
+
+from langchains.chains.combine_documents import create_stuff_documents_chain
+from langchain_core.prompts
+
+prompt = ChatPromptTemplate.from_template
+
+"""
+Answer the following questions based only on the provided context:
+<context>
+{context}
+</context>
+
+"""
+
+document_chain = create_stuff_documents_chain(llm,prompt)
+document_chain
+from langchain_core.document import Document
+document_chain.invoke({
+    "input": "LangSmith has two usage limits: total traces and extended"
+    "context" : [Document(page_content="LangSmith has two usage limits: total traces and extended")]
+})
+
+## Retrieval 
+retrieval = vectorstoredb.as_retrieval
+from langchain.chains import create_retrieval_chain
+retrival_chain = create_retrieval_chain(retrieval, document_chain)
+
+retrival_chain
+
+## Get the respnse from the LLM
+
+response = retrieval_chain.invoke({"input": "LangSmith has two usage limits: total traces and extended"})
+response["answer"]
+response
